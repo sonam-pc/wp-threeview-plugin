@@ -1,0 +1,709 @@
+/* WP 3D Product Viewer — frontend styles
+ * All colors driven by inline CSS custom properties set per-button
+ * (see WP3D_Button_Renderer), so this file only owns structure/shape.
+ */
+.wp3d-trigger-btn {
+	--wp3d-btn-bg: #12172B;
+	--wp3d-btn-text: #ffffff;
+	--wp3d-btn-hover: #00D9C0;
+	--wp3d-btn-border-width: 0px;
+	--wp3d-btn-border-color: transparent;
+
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+	padding: 12px 20px;
+	background: var(--wp3d-btn-bg);
+	color: var(--wp3d-btn-text);
+	border: var(--wp3d-btn-border-width) solid var(--wp3d-btn-border-color);
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+	box-shadow: 0 1px 2px rgba(18, 23, 43, 0.08);
+}
+
+.wp3d-trigger-btn:hover,
+.wp3d-trigger-btn:focus-visible {
+	background: var(--wp3d-btn-hover);
+	color: var(--wp3d-btn-text);
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(18, 23, 43, 0.18);
+	outline: none;
+}
+
+.wp3d-trigger-btn:focus-visible {
+	outline: 2px solid var(--wp3d-btn-hover);
+	outline-offset: 2px;
+}
+
+.wp3d-btn-icon { flex-shrink: 0; }
+
+/* Shapes */
+.wp3d-shape-rounded { border-radius: 8px; }
+.wp3d-shape-pill { border-radius: 999px; }
+.wp3d-shape-square { border-radius: 0; }
+
+/* Sizes */
+.wp3d-size-small { padding: 8px 14px; font-size: 12px; }
+.wp3d-size-medium { padding: 12px 20px; font-size: 14px; }
+.wp3d-size-large { padding: 15px 26px; font-size: 16px; }
+
+.wp3d-full-width { display: flex; width: 100%; justify-content: center; }
+
+/* Shop-loop badge variant */
+.wp3d-loop-badge {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 2;
+	padding: 4px 10px;
+	font-size: 11px;
+}
+
+/* Dedicated experience page: remove Blocksy's generic page hero and spacing. */
+body.wp3d-experience-page #main > .hero-section,
+body.wp3d-experience-page #main > .ct-trending-block {
+	display: none;
+}
+
+body.wp3d-experience-page #main > .ct-container-full[data-vertical-spacing] {
+	--theme-content-vertical-spacing: 0px;
+	padding-block: 0;
+}
+
+body.wp3d-experience-page #main .entry-content {
+	margin-block: 0;
+}
+
+.wp3d-experience-shell {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: var(--wp3d-experience-spacing, clamp(24px, 4vw, 56px));
+	background: #f5f7fb;
+	color: #172033;
+}
+
+.wp3d-experience-inner {
+	max-width: var(--wp3d-experience-width, 1440px);
+	margin-inline: auto;
+}
+
+.wp3d-experience-topline,
+.wp3d-experience-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.wp3d-experience-topline {
+	margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.wp3d-experience-eyebrow,
+.wp3d-experience-overline {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.wp3d-experience-eyebrow {
+	color: #244c8d;
+}
+
+.wp3d-experience-back {
+	color: #43536d;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wp3d-experience-back:hover,
+.wp3d-experience-back:focus-visible {
+	color: #143f82;
+	text-decoration: underline;
+}
+
+.wp3d-experience-heading {
+	align-items: flex-end;
+	margin-bottom: var(--wp3d-experience-spacing, clamp(22px, 3vw, 36px));
+}
+
+.wp3d-experience-overline {
+	margin: 0 0 10px;
+	color: #5a6f91;
+}
+
+.wp3d-experience-heading h1 {
+	margin: 0;
+	color: #172033;
+	font-size: clamp(24px, 2.8vw, 36px);
+	font-weight: 700;
+	letter-spacing: -.035em;
+	line-height: 1.12;
+}
+
+.wp3d-experience-description {
+	margin: 12px 0 0;
+	color: #586780;
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+.wp3d-experience-service {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	flex: none;
+	margin-bottom: 4px;
+	padding: 10px 15px;
+	border: 1px solid #cbdcf2;
+	border-radius: 999px;
+	background: #e9f2ff;
+	color: #19477f;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.wp3d-experience-service > span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #2d76ce;
+}
+
+.wp3d-experience-frame {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid #e0e6ef;
+	border-radius: var(--wp3d-experience-radius, 20px);
+	background: #fff;
+	box-shadow: 0 18px 55px rgba(26, 43, 72, .1);
+}
+
+/* Experience page placeholder and renderer host. */
+.wp3d-experience-root {
+	min-height: 600px;
+	border-radius: 12px;
+	color: #ffffff;
+	text-align: center;
+	padding: 40px;
+	background: #172033;
+}
+
+.wp3d-experience-root.wp3d-experience-loaded {
+	box-sizing: border-box;
+	height: var(--wp3d-experience-height, clamp(480px, 68vh, 680px));
+	min-height: 0;
+	padding: 0;
+	text-align: initial;
+	color: inherit;
+	background: transparent;
+	border-radius: var(--wp3d-experience-radius, 12px);
+}
+
+.wp3d-experience-placeholder {
+	max-width: 480px;
+	opacity: 0.85;
+	font-size: 15px;
+}
+
+.wp3d-experience-empty { opacity: 0.6; }
+
+/* Appearance controls edited in Settings > Customize view page. */
+.wp3d-experience-shell[data-appearance="light"] {
+	background: #f5f7fb;
+	color: #172033;
+}
+
+.wp3d-experience-shell[data-appearance="dark"] {
+	background: #111827;
+	color: #f3f4f6;
+}
+
+.wp3d-experience-shell[data-has-text="1"] {
+	color: var(--wp3d-experience-text);
+}
+
+.wp3d-experience-shell[data-appearance="dark"] .wp3d-experience-heading h1,
+.wp3d-experience-shell[data-appearance="dark"] .wp3d-experience-description,
+.wp3d-experience-shell[data-appearance="dark"] .wp3d-experience-back {
+	color: #f3f4f6;
+}
+
+.wp3d-experience-shell[data-has-text="1"] .wp3d-experience-heading h1,
+.wp3d-experience-shell[data-has-text="1"] .wp3d-experience-description,
+.wp3d-experience-shell[data-has-text="1"] .wp3d-experience-back {
+	color: var(--wp3d-experience-text);
+}
+
+.wp3d-experience-root[data-appearance="light"] .pc-root {
+	--pc-bg: #ffffff;
+	--pc-bg-viewer: #f3f4f6;
+	--pc-text: #1a1a1a;
+	--pc-text-muted: #6b7280;
+	--pc-accent: #2563eb;
+	--pc-accent-fg: #ffffff;
+	--pc-border: #e5e7eb;
+	--pc-card-bg: #f9fafb;
+	--pc-muted-bg: #f3f4f6;
+	--scrollbar-thumb: rgba(0, 0, 0, 0.35);
+	--scrollbar-thumb-hover: rgba(0, 0, 0, 0.55);
+	--background: 0 0% 100%;
+	--foreground: 210 10% 15%;
+	--card: 0 0% 100%;
+	--card-foreground: 210 10% 15%;
+	--popover: 0 0% 100%;
+	--popover-foreground: 210 10% 15%;
+	--primary: 221 83% 53%;
+	--primary-foreground: 0 0% 100%;
+	--secondary: 210 40% 96%;
+	--secondary-foreground: 222 47% 11%;
+	--muted: 210 40% 96%;
+	--muted-foreground: 215 16% 47%;
+	--accent: 210 40% 96%;
+	--accent-foreground: 222 47% 11%;
+	--border: 220 13% 91%;
+	--input: 220 13% 91%;
+	--ring: 221 83% 53%;
+}
+
+.wp3d-experience-root[data-appearance="dark"] .pc-root {
+	--pc-bg: #111827;
+	--pc-bg-viewer: #0a0a1a;
+	--pc-text: #f3f4f6;
+	--pc-text-muted: #9ca3af;
+	--pc-accent: #4d97ff;
+	--pc-accent-fg: #ffffff;
+	--pc-border: #374151;
+	--pc-card-bg: rgba(31, 41, 55, 0.8);
+	--pc-muted-bg: #1f2937;
+	--scrollbar-thumb: rgba(255, 255, 255, 0.25);
+	--scrollbar-thumb-hover: rgba(255, 255, 255, 0.45);
+	--background: 222 47% 11%;
+	--foreground: 210 40% 98%;
+	--card: 222 47% 11%;
+	--card-foreground: 210 40% 98%;
+	--popover: 222 47% 11%;
+	--popover-foreground: 210 40% 98%;
+	--primary: 217 91% 60%;
+	--primary-foreground: 222 47% 11%;
+	--secondary: 217 33% 18%;
+	--secondary-foreground: 210 40% 98%;
+	--muted: 217 33% 18%;
+	--muted-foreground: 215 20% 65%;
+	--accent: 217 33% 18%;
+	--accent-foreground: 210 40% 98%;
+	--border: 217 33% 18%;
+	--input: 217 33% 18%;
+	--ring: 224 76% 48%;
+}
+
+.wp3d-experience-root[data-has-background="1"] .pc-root {
+	--pc-bg: var(--wp3d-experience-background);
+	--pc-card-bg: var(--wp3d-experience-background);
+	--background: var(--wp3d-experience-background-hsl);
+	--card: var(--wp3d-experience-background-hsl);
+	--popover: var(--wp3d-experience-background-hsl);
+	--secondary: var(--wp3d-experience-background-hsl);
+	--muted: var(--wp3d-experience-background-hsl);
+}
+
+.wp3d-experience-root[data-has-text="1"] .pc-root {
+	--pc-text: var(--wp3d-experience-text);
+	--pc-text-muted: var(--wp3d-experience-text);
+	--foreground: var(--wp3d-experience-text-hsl);
+	--card-foreground: var(--wp3d-experience-text-hsl);
+	--popover-foreground: var(--wp3d-experience-text-hsl);
+	--secondary-foreground: var(--wp3d-experience-text-hsl);
+	--muted-foreground: var(--wp3d-experience-text-hsl);
+	--accent-foreground: var(--wp3d-experience-text-hsl);
+}
+
+.wp3d-experience-root[data-has-accent="1"] .pc-root {
+	--pc-accent: var(--wp3d-experience-accent);
+	--primary: var(--wp3d-experience-accent-hsl);
+	--ring: var(--wp3d-experience-accent-hsl);
+}
+
+.wp3d-experience-root[data-has-accent-text="1"] .pc-root {
+	--pc-accent-fg: var(--wp3d-experience-accent-text);
+	--primary-foreground: var(--wp3d-experience-accent-text-hsl);
+}
+
+.wp3d-experience-root .pc-root {
+	--pc-radius: var(--wp3d-experience-radius);
+	--pc-radius-xl: var(--wp3d-experience-radius);
+}
+
+.wp3d-experience-root[data-font="system"] .pc-root {
+	--pc-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (min-width: 769px) {
+	.wp3d-experience-root[data-panel-position="left"] .pc-viewer {
+		order: 2;
+	}
+
+	.wp3d-experience-root[data-panel-position="left"] .pc-sidebar {
+		order: 1;
+	}
+}
+
+/* Keep the Customizer's sidebar and fixed price bar inside the capped preview. */
+.wp3d-experience-root.tv-customizer-host .pc-root {
+	height: 100%;
+	min-height: 0;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-layout {
+	height: 100%;
+	min-height: 0;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar {
+	height: 100%;
+	min-height: 0;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar-scroll {
+	flex: 1 1 0%;
+	min-height: 0;
+	max-height: none;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar-scroll::-webkit-scrollbar {
+	width: 8px;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar-scroll::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--scrollbar-thumb);
+	background-clip: padding-box;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
+	background-clip: padding-box;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-price-bar {
+	flex: 0 0 auto;
+}
+
+/* WordPress themes style buttons and form controls globally. Keep the
+ * Customizer's size choices inside their grid without changing other panels. */
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section .pc-grid-4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section button.pc-grid-btn {
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
+	min-width: 0;
+	width: 100%;
+	background-color: transparent;
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section .pc-grid-btn-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section input[type="number"],
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section select.pc-size-select {
+	display: block;
+	box-sizing: border-box;
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+	height: 36px;
+	padding: 6px 8px;
+	border: 1px solid var(--pc-border);
+	border-radius: 6px;
+	background: var(--pc-card-bg);
+	color: var(--pc-text);
+	font: inherit;
+	line-height: normal;
+	box-shadow: none;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-sizes-section input[type="number"] {
+	max-width: 96px;
+	height: 32px;
+	padding: 0 12px;
+	text-align: right;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-size-row-field input.pc-size-input {
+	width: 84px;
+	max-width: 84px;
+	background: var(--pc-bg);
+	-webkit-text-fill-color: var(--pc-text);
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+@media (max-width: 768px) {
+	.wp3d-experience-root.tv-customizer-host .pc-viewer {
+		flex: 0 0 300px;
+	}
+
+	.wp3d-experience-root.tv-customizer-host .pc-sidebar {
+		height: auto;
+		flex: 1 1 0%;
+	}
+}
+
+/* Keep the Product Designer's two flex columns stretched to the shared host height. */
+@media (min-width: 1024px) {
+	.wp3d-experience-root.tv-designer-host .pc-root-designer,
+	.wp3d-experience-root.tv-designer-host .pc-layout-designer {
+		height: 100%;
+		min-height: 0;
+	}
+}
+
+/* The Visualizer's own sidebar uses 80dvh, which exceeds a shorter
+ * configured experience height and clips its bottom controls. */
+.wp3d-experience-root.tv-visualizer-host .pc-root-visualizer,
+.wp3d-experience-root.tv-visualizer-host .pc-layout-visualizer {
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 0;
+}
+
+.wp3d-experience-root.tv-visualizer-host .pc-root-visualizer .pc-sidebar {
+	height: 100%;
+	min-height: 0;
+}
+
+.wp3d-experience-root.tv-visualizer-host .pc-root-visualizer .pc-sidebar-scroll {
+	min-height: 0;
+	max-height: none;
+}
+
+@media (max-width: 768px) {
+	.wp3d-experience-root.tv-visualizer-host .pc-root-visualizer .pc-viewer {
+		flex: 0 0 300px;
+	}
+
+	.wp3d-experience-root.tv-visualizer-host .pc-root-visualizer .pc-sidebar {
+		flex: 1 1 0%;
+	}
+}
+
+/* Blocksy's button surfaces can override the Designer's low-specificity
+ * utility classes. Use the renderer's own variables and leave its panel
+ * backgrounds and per-product inline appearance settings in control. */
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-grid-btn {
+	background-color: var(--pc-bg);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer button.pc-collapsible-header {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button[title^="Load "] {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button[title^="Load "]:hover,
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button[title^="Load "]:focus-visible {
+	background-color: var(--pc-muted-bg);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button[aria-pressed]:not(.bg-primary),
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button.pc-texture-card {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button[aria-pressed]:not(.bg-primary):hover,
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar button.pc-texture-card:hover {
+	background-color: var(--pc-muted-bg);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer button.bg-primary {
+	background-color: var(--pc-accent);
+	color: var(--pc-accent-fg);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer button.bg-secondary,
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-grid-btn > button {
+	background-color: var(--pc-muted-bg);
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-section-title {
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-designer-host .pc-root-designer .pc-sidebar > [role="status"][aria-label="Loading options"] {
+	box-sizing: border-box;
+	max-height: 100%;
+	overflow: hidden;
+	border-radius: inherit;
+}
+
+@media (max-width: 767px) {
+	.wp3d-experience-topline,
+	.wp3d-experience-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.wp3d-experience-topline {
+		gap: 12px;
+	}
+
+	.wp3d-experience-service {
+		margin: 0;
+	}
+
+	.wp3d-experience-frame {
+		border-radius: 14px;
+	}
+
+	.wp3d-experience-root {
+		min-height: 480px;
+		padding: 24px;
+	}
+}
+
+/* Keep the Configurator controls readable inside WordPress themes. The
+ * standalone bundle omits the dashboard's global button and input reset. */
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar button.pc-grid-btn {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	color: var(--pc-text);
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar button.pc-grid-btn:hover {
+	background-color: var(--pc-muted-bg);
+}
+
+/* Let the renderer's translucent header gradient blend with the dark panel,
+ * rather than the browser's pale native button surface. */
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar button.bg-gradient-to-r {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar input[type="number"].w-24 {
+	width: 96px;
+	min-width: 96px;
+	max-width: 96px;
+	flex: none;
+	height: 32px;
+	padding: 0 12px;
+	text-align: right;
+}
+
+/* Match the Configurator's sidebar scrollbar to its active light or dark theme. */
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar-scroll::-webkit-scrollbar {
+	width: 8px;
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar-scroll::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--scrollbar-thumb);
+	background-clip: padding-box;
+}
+
+.wp3d-experience-root.tv-configurator-host .pc-root-configurator .pc-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
+	background-clip: padding-box;
+}
+
+/* Simple modal (used when Settings > Open in = Modal) */
+.wp3d-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(10, 12, 20, 0.72);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100000;
+}
+
+.wp3d-modal-frame-wrap {
+	width: min(92vw, 1100px);
+	height: min(88vh, 720px);
+	background: #12172B;
+	border-radius: 12px;
+	overflow: hidden;
+	position: relative;
+	box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+
+.wp3d-modal-frame-wrap iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.wp3d-modal-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.12);
+	color: #fff;
+	border: 0;
+	font-size: 18px;
+	cursor: pointer;
+	z-index: 2;
+}
+.wp3d-modal-close:hover { background: rgba(255,255,255,0.24); }
+.wp3d-cart-feedback {
+	margin: 12px 0;
+	color: inherit;
+	font-size: 0.95em;
+}
+
+.wp3d-cart-feedback.is-error {
+	color: #b42318;
+}
