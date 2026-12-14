@@ -28,7 +28,7 @@ export const api = {
 			path: path(
 				refreshConnection
 					? '/dashboard?refresh_connection=1'
-					: '/dashboard'
+					: '/dashboard/refresh'
 			),
 			method: 'GET',
 		} ),

@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   GET    /settings                 -> current settings + schema
  *   POST   /settings                 -> save settings (partial payload ok)
  *   GET    /dashboard                -> stats for the Dashboard page
+ *   GET    /dashboard/refresh        -> refresh product services, then return dashboard stats
  *   GET    /pages                    -> list of WP pages (for the page selector)
  *   POST   /pages                    -> create a new draft page to use as the experience page
  *   GET    /products                 -> paginated product list w/ 3D status
@@ -44,6 +45,16 @@ class WP3D_Rest_Controller {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_dashboard' ),
+				'permission_callback' => array( $this, 'permissions_check' ),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/dashboard/refresh',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'refresh_dashboard' ),
 				'permission_callback' => array( $this, 'permissions_check' ),
 			)
 		);
@@ -133,6 +144,22 @@ class WP3D_Rest_Controller {
 	/** ---------------------------------------------------------------
 	 * Dashboard
 	 * ------------------------------------------------------------- */
+
+	public function refresh_dashboard( WP_REST_Request $request ) {
+		$product_ids = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'fields'         => 'ids',
+				'posts_per_page' => -1,
+				'no_found_rows'  => true,
+			)
+		);
+
+		wp3d_refresh_product_services( $product_ids );
+
+		return $this->get_dashboard( $request );
+	}
 
 	public function get_dashboard( WP_REST_Request $request ) {
 		$total_products = wp_count_posts( 'product' )->publish;

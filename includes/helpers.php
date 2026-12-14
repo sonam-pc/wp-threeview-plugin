@@ -216,6 +216,20 @@ function wp3d_prefetch_product_services( $product_ids, $persist_service = true )
 	}
 }
 
+function wp3d_refresh_product_services( $product_ids ) {
+	$product_ids = array_unique( array_filter( array_map( 'absint', (array) $product_ids ) ) );
+
+	foreach ( $product_ids as $product_id ) {
+		delete_transient( 'wp3d_service_' . $product_id );
+	}
+
+	wp3d_prefetch_product_services( $product_ids, true );
+
+	foreach ( $product_ids as $product_id ) {
+		wp3d_product_service( $product_id, true );
+	}
+}
+
 function wp3d_product_service( $product_id, $persist_service = true ) {
 	$services = wp3d_services();
 	$cache_key = 'wp3d_service_' . absint( $product_id );
