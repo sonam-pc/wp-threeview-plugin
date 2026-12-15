@@ -144,6 +144,7 @@ class WP3D_Cart_Controller {
 				'summary'       => $this->sanitize_quote_summary( $quote['summary'] ?? array() ),
 			),
 		);
+
 		$cart_item_key = WC()->cart->add_to_cart( $product_id, 1, $variation_id, $variation_attributes, $cart_item_data );
 		if ( ! $cart_item_key ) {
 			return new WP_Error( 'wp3d_add_to_cart_failed', __( 'The product could not be added to your cart. Please check its options and try again.', WP3D_TEXT_DOMAIN ), array( 'status' => 409 ) );
@@ -208,19 +209,53 @@ class WP3D_Cart_Controller {
 				'value' => wp_kses_post( wc_price( (float) $customization['price'], array( 'currency' => $customization['currency'] ) ) ),
 			);
 		}
-		if ( ! empty( $customization['screenshot_url'] ) ) {
-			$image = sprintf(
-				'<a href="%1$s" target="_blank" rel="noopener noreferrer"><img src="%1$s" alt="%2$s" style="max-width:160px;height:auto" /></a>',
-				esc_url( $customization['screenshot_url'] ),
-				esc_attr__( 'Customized product preview', WP3D_TEXT_DOMAIN )
-			);
-			$item_data[] = array( 'key' => __( 'Threeview preview', WP3D_TEXT_DOMAIN ), 'value' => $image );
-		}
 		if ( $summary ) {
 			$item_data[] = array( 'key' => __( 'Customization details', WP3D_TEXT_DOMAIN ), 'value' => $this->summary_html( $summary ) );
 		}
 
 		return $item_data;
+	}
+
+	/** Show the captured design in classic cart and mini-cart thumbnails. */
+	public function cart_item_thumbnail( $thumbnail, $cart_item, $cart_item_key ) {
+		$url = $this->cart_preview_url( $cart_item );
+		if ( ! $url ) {
+			return $thumbnail;
+		}
+
+		return sprintf(
+			'<img src="%1$s" alt="%2$s" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" loading="lazy" decoding="async" />',
+			esc_url( $url ),
+			esc_attr__( 'Customized product preview', WP3D_TEXT_DOMAIN )
+		);
+	}
+
+	/** Show the same preview in the Cart and Checkout blocks. */
+	public function cart_item_images( $images, $cart_item, $cart_item_key ) {
+		$url = $this->cart_preview_url( $cart_item );
+		if ( ! $url ) {
+			return $images;
+		}
+
+		$label = __( 'Customized product preview', WP3D_TEXT_DOMAIN );
+		return array(
+			(object) array(
+				'id'               => 0,
+				'src'              => $url,
+				'thumbnail'        => $url,
+				'srcset'           => '',
+				'sizes'            => '',
+				'thumbnail_srcset' => '',
+				'thumbnail_sizes'  => '',
+				'name'             => $label,
+				'alt'              => $label,
+			),
+		);
+	}
+
+	private function cart_preview_url( $cart_item ) {
+		$url = $cart_item['wp3d_customization']['screenshot_url'] ?? '';
+		return is_string( $url ) && 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) ? esc_url_raw( $url ) : '';
 	}
 
 	public function add_order_item_meta( $item, $cart_item_key, $values, $order ) {

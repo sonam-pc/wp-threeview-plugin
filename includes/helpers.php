@@ -62,9 +62,9 @@ function wp3d_services() {
 	return array(
 		'3d_customizer'  => array( 'label' => __( 'Customize in 3D', WP3D_TEXT_DOMAIN ), 'file' => '3d_customizer/product-customizer.js', 'global' => 'Product3DCustomizer' ),
 		'3d_visualizer'  => array( 'label' => __( 'View in 3D', WP3D_TEXT_DOMAIN ), 'file' => '3d_visualizer/product-visualizer.js', 'global' => 'Product3DVisualizer' ),
-		'virtual_try_on' => array( 'label' => __( 'Try it on', WP3D_TEXT_DOMAIN ), 'file' => 'virtual-try-on/product-vto.js', 'global' => 'ProductVirtualTryOn', 'assets' => 'virtual-try-on/' ),
-		'product_designer' => array( 'label' => __( 'Design your product', WP3D_TEXT_DOMAIN ), 'file' => 'product-designer/product-designer.js', 'global' => 'ProductDesigner', 'assets' => 'product-designer/' ),
-		'3d_configurator' => array( 'label' => __( 'Configure in 3D', WP3D_TEXT_DOMAIN ), 'file' => '3d-configurator/product-configurator.js', 'global' => 'Product3DConfigurator', 'assets' => '3d-configurator/' ),
+		'virtual_try_on' => array( 'label' => __( 'Try it on', WP3D_TEXT_DOMAIN ), 'file' => 'virtual-try-on/product-vto.js', 'global' => 'ProductVirtualTryOn', 'assets' => 'shared/' ),
+		'product_designer' => array( 'label' => __( 'Design your product', WP3D_TEXT_DOMAIN ), 'file' => 'product-designer/product-designer.js', 'global' => 'ProductDesigner', 'assets' => 'shared/' ),
+		'3d_configurator' => array( 'label' => __( 'Configure in 3D', WP3D_TEXT_DOMAIN ), 'file' => '3d-configurator/product-configurator.js', 'global' => 'Product3DConfigurator', 'assets' => 'shared/' ),
 	);
 }
 

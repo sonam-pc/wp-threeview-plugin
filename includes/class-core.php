@@ -59,6 +59,8 @@ class WP3D_Core {
 		$this->loader->add_filter( 'body_class', $frontend, 'add_experience_body_class' );
 		$this->loader->add_action( 'rest_api_init', $cart, 'register_routes' );
 		$this->loader->add_filter( 'woocommerce_get_item_data', $cart, 'add_cart_item_data', 10, 2 );
+		$this->loader->add_filter( 'woocommerce_cart_item_thumbnail', $cart, 'cart_item_thumbnail', 10, 3 );
+		$this->loader->add_filter( 'woocommerce_store_api_cart_item_images', $cart, 'cart_item_images', 10, 3 );
 		$this->loader->add_action( 'woocommerce_before_calculate_totals', $cart, 'set_customized_price', 20, 1 );
 		$this->loader->add_action( 'woocommerce_checkout_create_order_line_item', $cart, 'add_order_item_meta', 10, 4 );
 		$this->loader->add_action( 'woocommerce_checkout_order_processed', $cart, 'queue_checkout_order_sync', 20, 1 );
