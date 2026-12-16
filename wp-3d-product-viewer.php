@@ -3,7 +3,7 @@
  * Plugin Name:       WP 3D Product Viewer
  * Plugin URI:        https://example.com/wp-3d-product-viewer
  * Description:       Adds a configurable "View in 3D" trigger button to WooCommerce product pages that sends customers to a dedicated 3D experience page, carrying the product ID along. Ships with a modern React-powered Dashboard and Settings screen.
- * Version:           1.1.8
+ * Version:           1.1.9
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Your Name
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * instead of hard-coding paths/URLs, so moving or renaming the plugin
  * folder never breaks anything.
  */
-define( 'WP3D_VERSION', '1.1.8' );
+define( 'WP3D_VERSION', '1.1.9' );
 define( 'WP3D_PLUGIN_FILE', __FILE__ );
 define( 'WP3D_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WP3D_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

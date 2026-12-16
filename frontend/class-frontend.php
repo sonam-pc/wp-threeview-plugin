@@ -32,6 +32,7 @@ class WP3D_Frontend {
 				'cartEndpoint' => esc_url_raw( rest_url( WP3D_REST_NAMESPACE . '/cart/add-customized' ) ),
 				'restNonce' => wp_create_nonce( 'wp_rest' ),
 				'rendererBase' => WP3D_PLUGIN_URL . 'assets/renderers/',
+				'version' => WP3D_VERSION,
 				'services' => wp3d_services(),
 			)
 		);

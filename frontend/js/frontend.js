@@ -207,9 +207,10 @@
 			if ( payload.serviceKey === '3d_visualizer' ) {
 				container.classList.add( 'tv-visualizer-host' );
 			}
-			var rendererUrl = new URL( service.file, settings.rendererBase ).href;
+			var rendererUrl = new URL( service.file, settings.rendererBase );
+			rendererUrl.searchParams.set( 'ver', settings.version );
 			var globalName = service.global;
-			await loadScript( rendererUrl );
+			await loadScript( rendererUrl.href );
 			if ( ! window[ globalName ] || typeof window[ globalName ].init !== 'function' ) {
 				throw new Error( 'The service build could not start.' );
 			}

@@ -4,7 +4,7 @@ Tags: woocommerce, 3d, product page, button, viewer
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ with the plugin's own REST API (`wp3d/v1`).
 5. Link WooCommerce products and select their services in Threeview. The plugin reads each service automatically.
 
 == Changelog ==
+
+= 1.1.9 =
+* Load smaller renderer bundles with versioned URLs to refresh cached scripts.
 
 = 1.1.3 =
 * Match Configurator section header colors to the Threeview dark preview in WordPress.
