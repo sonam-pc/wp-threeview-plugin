@@ -208,7 +208,7 @@
 				container.classList.add( 'tv-visualizer-host' );
 			}
 			var rendererUrl = new URL( service.file, settings.rendererBase );
-			rendererUrl.searchParams.set( 'ver', settings.version );
+			rendererUrl.searchParams.set( 'ver', service.version || settings.version );
 			var globalName = service.global;
 			await loadScript( rendererUrl.href );
 			if ( ! window[ globalName ] || typeof window[ globalName ].init !== 'function' ) {

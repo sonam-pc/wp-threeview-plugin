@@ -55,7 +55,7 @@ class WP3D_Settings {
 			'availability_term'  => '',
 
 			// --- Product configuration and local renderer mount ------------
-			'config_api_url'         => 'https://c180-112-196-76-181.ngrok-free.app/api/public/embed/config/store',
+			'config_api_url'         => 'https://8f84-112-196-76-181.ngrok-free.app/api/public/embed/config/store',
 			'product_id_param'       => 'product_id', // query string key your bundle reads.
 			'viewer_container_id'    => 'wp3d-viewer', // optional mount element the shortcode outputs.
 		);
