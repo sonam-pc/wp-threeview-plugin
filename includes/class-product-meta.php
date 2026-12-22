@@ -71,7 +71,7 @@ class WP3D_Product_Meta {
 			update_post_meta(
 				$post_id,
 				WP3D_PRODUCT_META_ASSET,
-				sanitize_text_field( wp_unslash( $_POST['wp3d_model_asset'] ) )
+				sanitize_text_field( wp_unslash( $_POST['_wp3d_model_asset'] ) )
 			);
 		}
 	}
