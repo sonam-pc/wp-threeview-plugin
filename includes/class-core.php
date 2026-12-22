@@ -30,6 +30,7 @@ class WP3D_Core {
 	private function define_settings_hooks() {
 		$settings = new WP3D_Settings();
 		$this->loader->add_action( 'admin_init', $settings, 'register_setting' );
+		$this->loader->add_action( 'update_option_' . WP3D_OPTION_KEY, new WP3D_Connection_Status(), 'on_settings_updated', 10, 2 );
 	}
 
 	private function define_admin_hooks() {

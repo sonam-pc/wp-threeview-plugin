@@ -84,6 +84,12 @@ function wp3d_product_service_lookup_url( $product_id ) {
 	);
 }
 
+function wp3d_product_service_cache_key( $product_id ) {
+	$config_url = wp3d_get_setting( 'config_api_url', '' );
+	$generation = get_option( 'wp3d_config_cache_generation', '' );
+	return 'wp3d_service_' . md5( $config_url . '|' . $generation ) . '_' . absint( $product_id );
+}
+
 function wp3d_cache_product_service_response( $product_id, $status_code, $body, $persist_service = true ) {
 	if ( 200 === (int) $status_code ) {
 		$body     = is_string( $body ) ? json_decode( $body, true ) : array();
@@ -92,7 +98,7 @@ function wp3d_cache_product_service_response( $product_id, $status_code, $body, 
 			? $body['serviceKey'] : '';
 
 		if ( is_string( $key ) && isset( $services[ $key ] ) ) {
-			set_transient( 'wp3d_service_' . absint( $product_id ), $key, MINUTE_IN_SECONDS );
+			set_transient( wp3d_product_service_cache_key( $product_id ), $key, MINUTE_IN_SECONDS );
 			if ( $persist_service && get_post_meta( $product_id, WP3D_PRODUCT_META_SERVICE, true ) !== $key ) {
 				update_post_meta( $product_id, WP3D_PRODUCT_META_SERVICE, $key );
 			}
@@ -104,7 +110,7 @@ function wp3d_cache_product_service_response( $product_id, $status_code, $body, 
 		delete_post_meta( $product_id, WP3D_PRODUCT_META_SERVICE );
 	}
 
-	set_transient( 'wp3d_service_' . absint( $product_id ), 'unavailable', 15 );
+	set_transient( wp3d_product_service_cache_key( $product_id ), 'unavailable', 15 );
 	return '';
 }
 
@@ -140,7 +146,7 @@ function wp3d_prefetch_product_services( $product_ids, $persist_service = true )
 			continue;
 		}
 
-		$cached = get_transient( 'wp3d_service_' . $product_id );
+		$cached = get_transient( wp3d_product_service_cache_key( $product_id ) );
 		if ( 'unavailable' === $cached || ( is_string( $cached ) && isset( $services[ $cached ] ) ) ) {
 			continue;
 		}
@@ -220,7 +226,7 @@ function wp3d_refresh_product_services( $product_ids ) {
 	$product_ids = array_unique( array_filter( array_map( 'absint', (array) $product_ids ) ) );
 
 	foreach ( $product_ids as $product_id ) {
-		delete_transient( 'wp3d_service_' . $product_id );
+		delete_transient( wp3d_product_service_cache_key( $product_id ) );
 	}
 
 	wp3d_prefetch_product_services( $product_ids, true );
@@ -232,7 +238,7 @@ function wp3d_refresh_product_services( $product_ids ) {
 
 function wp3d_product_service( $product_id, $persist_service = true ) {
 	$services = wp3d_services();
-	$cache_key = 'wp3d_service_' . absint( $product_id );
+	$cache_key = wp3d_product_service_cache_key( $product_id );
 	$cached = get_transient( $cache_key );
 	if ( is_string( $cached ) && isset( $services[ $cached ] ) ) {
 		if ( $persist_service && get_post_meta( $product_id, WP3D_PRODUCT_META_SERVICE, true ) !== $cached ) {
