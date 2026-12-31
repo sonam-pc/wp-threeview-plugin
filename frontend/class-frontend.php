@@ -20,7 +20,9 @@ class WP3D_Frontend {
 			return;
 		}
 
-		wp_enqueue_style( 'wp3d-frontend', WP3D_PLUGIN_URL . 'frontend/css/frontend.css', array(), WP3D_VERSION );
+		$frontend_style_path = WP3D_PLUGIN_DIR . 'frontend/css/frontend.css';
+		$frontend_style_version = file_exists( $frontend_style_path ) ? (string) filemtime( $frontend_style_path ) : WP3D_VERSION;
+		wp_enqueue_style( 'wp3d-frontend', WP3D_PLUGIN_URL . 'frontend/css/frontend.css', array(), $frontend_style_version );
 		wp_enqueue_script( 'wp3d-frontend', WP3D_PLUGIN_URL . 'frontend/js/frontend.js', array(), WP3D_VERSION, true );
 		$services = wp3d_services();
 		foreach ( $services as &$service ) {

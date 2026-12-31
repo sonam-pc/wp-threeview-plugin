@@ -455,13 +455,22 @@ body.wp3d-experience-page #main .entry-content {
 	text-align: right;
 }
 
-.wp3d-experience-root.tv-customizer-host .pc-size-row-field input.pc-size-input {
+.wp3d-experience-root.tv-customizer-host .pc-size-row-field input.pc-size-input,
+.wp3d-experience-root.tv-customizer-host .pc-size-field input.pc-size-input {
 	width: 84px;
 	max-width: 84px;
 	background: var(--pc-bg);
+	color: var(--pc-text);
 	-webkit-text-fill-color: var(--pc-text);
 	-moz-appearance: textfield;
 	appearance: textfield;
+}
+
+.wp3d-experience-root.tv-customizer-host .pc-size-field input.pc-size-input:focus {
+	border-color: var(--pc-accent) !important;
+	outline: 2px solid var(--pc-accent) !important;
+	outline-offset: 1px;
+	box-shadow: none !important;
 }
 
 @media (max-width: 768px) {
